@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hacking-dashboard-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 3001
+
+databases:
+  - name: hacking-db
+    databaseName: hacking_dashboard
+    plan: free
+    ipAllowList:
+      - type: allTraffic
+        value: 0.0.0.0/0
